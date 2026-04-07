@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeMaster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Special+Elite&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="news-background"></div>
+    <div class="container">
+        <header class="masthead">
+            <h1>TypeMaster</h1>
+            <p class="subtitle">Speed & Accuracy Tester</p>
+            <div class="separator"></div>
+        </header>
+
+        <main>
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <span class="stat-label">Elapsed Time</span>
+                    <span class="stat-value"><span id="time">0</span>s</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Words / Min</span>
+                    <span class="stat-value" id="wpm">0</span>
+                </div>
+            </div>
+
+            <section class="typing-section">
+                <div class="quote-display" id="quote-display"></div>
+                <textarea id="quote-input" class="quote-input" placeholder="Begin typing the excerpt above..."
+                    autofocus></textarea>
+            </section>
+
+            <div class="controls">
+                <button id="restart-btn" class="typewriter-btn">Fetch New Excerpt</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

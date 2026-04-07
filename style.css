@@ -1,0 +1,251 @@
+:root {
+    --bg-color: #eaddcf;
+    --paper-color: #f4ebd8;
+    --ink-color: #1a1a1a;
+    --highlight-correct: #2e7d32;
+    --highlight-error: #c62828;
+    --font-heading: 'Playfair Display', serif;
+    --font-typewriter: 'Special Elite', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#d5c3aa 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: var(--font-typewriter);
+    overflow-x: hidden;
+    position: relative;
+}
+
+.news-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+}
+
+.news-background::before {
+    content: "A Q W E R T Y U I O P L K J H G F D S Z X C V B N M T Y P E M A S T E R 1 2 3 4 5 6 7 8 9 0 D O C U M E N T A T I O N S P E E D A C C U R A C Y";
+    position: absolute;
+    font-size: 5rem;
+    line-height: 1.2;
+    word-break: break-all;
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    transform: rotate(-5deg);
+}
+
+.container {
+    background-color: var(--paper-color);
+    padding: 3rem 4rem;
+    width: 90%;
+    max-width: 800px;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.15),
+        0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid #d5c3aa;
+    position: relative;
+    margin: 40px 0;
+}
+
+.container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    width: 2px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.masthead {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.masthead h1 {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.subtitle {
+    font-size: 1rem;
+    font-style: italic;
+    border-top: 1px solid var(--ink-color);
+    border-bottom: 2px solid var(--ink-color);
+    padding: 5px 0;
+    margin: 10px 0;
+}
+
+.separator {
+    height: 3px;
+    background: var(--ink-color);
+    margin-top: 2px;
+}
+
+.stats-panel {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 2rem;
+    border: 1px dashed var(--ink-color);
+    padding: 15px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    font-family: var(--font-heading);
+}
+
+.typing-section {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.quote-display {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    text-align: justify;
+    padding: 20px 20px 20px 30px;
+    min-height: 150px;
+    position: relative;
+    color: #333;
+}
+
+.quote-input {
+    width: 100%;
+    margin-top: 15px;
+    padding: 20px 20px 20px 30px;
+    font-size: 1.2rem;
+    border: 1px solid var(--ink-color);
+    background-color: rgba(255, 255, 255, 0.4);
+    color: var(--ink-color);
+    resize: none;
+    outline: none;
+    font-family: var(--font-typewriter);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    height: 120px;
+    transition: all 0.2s ease;
+}
+
+.quote-input:focus {
+    border-color: #333;
+    background-color: rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.controls {
+    text-align: center;
+}
+
+.typewriter-btn {
+    background-color: transparent;
+    color: var(--ink-color);
+    border: 2px solid var(--ink-color);
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    font-family: var(--font-typewriter);
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 4px 4px 0 var(--ink-color);
+}
+
+.typewriter-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink-color);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.typewriter-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--ink-color);
+}
+
+.char {
+    transition: color 0.1s ease, text-shadow 0.1s ease;
+}
+
+.correct {
+    color: var(--highlight-correct);
+    text-shadow: 0 0 1px rgba(46, 125, 50, 0.3);
+}
+
+.incorrect {
+    color: var(--highlight-error);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-shadow: 0 0 1px rgba(198, 40, 40, 0.3);
+}
+
+.current-char {
+    border-bottom: 3px solid var(--ink-color);
+    background-color: rgba(0, 0, 0, 0.1);
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 2rem 1.5rem;
+    }
+
+    .masthead h1 {
+        font-size: 2.5rem;
+    }
+
+    .quote-display {
+        font-size: 1.1rem;
+        padding-left: 20px;
+    }
+
+    .quote-input {
+        padding-left: 20px;
+    }
+}
